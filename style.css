@@ -1,0 +1,126 @@
+/* Карточка Alex Roz — чистые HTML и CSS. */
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: #162531;
+  background: #eff3f5;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1.5rem 1rem;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 22% 18%, #dce9ed 0, transparent 53%),
+    radial-gradient(ellipse at 84% 83%, #e4e9f5 0, transparent 49%),
+    #f3f6f6;
+}
+.card {
+  width: min(100%, 26.75rem);
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: #fff;
+  border: 1px solid #ccd6dd;
+  box-shadow: 0 24px 64px -28px #26405d40, 0 4px 14px -7px #26405d24;
+}
+.profile { text-align: center; }
+.cover {
+  height: clamp(6.8rem, 15.4vh, 8.35rem);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 90% 4%, #bbdedc 0%, transparent 52%),
+    radial-gradient(ellipse at 14% 110%, #8db8d3 0%, transparent 63%),
+    linear-gradient(116deg, #37567a 4%, #5b7ea2 48%, #91afc7 100%);
+}
+.cover svg { width: 100%; height: 100%; display: block; }
+.avatar {
+  position: relative;
+  width: 7.65rem;
+  aspect-ratio: 1;
+  margin: -3.8rem auto .88rem;
+  border: .27rem solid #fff;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #bdcfe1;
+  box-shadow: 0 2px 5px #193c5421;
+}
+.avatar img {
+  display: block;
+  position: absolute;
+  width: 173%;
+  max-width: none;
+  height: auto;
+  left: -36.5%;
+  top: -34%;
+}
+h1 {
+  margin: 0;
+  color: #152535;
+  font-size: clamp(2.45rem, 8vw, 2.95rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+.profile p {
+  margin: .48rem .8rem 0;
+  color: #546571;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.contacts {
+  list-style: none;
+  display: grid;
+  gap: .64rem;
+  margin: 1.85rem 0 0;
+  padding: 0 clamp(1rem, 6vw, 1.85rem) 1.85rem;
+}
+.contact {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: .78rem;
+  min-height: 4.05rem;
+  padding: .63rem 1.04rem .63rem .72rem;
+  border: 1px solid #dce3e7;
+  border-radius: 1rem;
+  background: #f9fbfc;
+  color: #192b37;
+  text-decoration: none;
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: .77rem;
+  flex-shrink: 0;
+}
+.icon svg { display: block; width: 1.52rem; height: 1.52rem; }
+.telegram .icon { background: #dceff8; color: #11688d; }
+.vk .icon { background: #e1ebff; color: #225eb3; }
+.service { font-size: 1.035rem; font-weight: 640; line-height: 1.3; letter-spacing: -.025em; }
+.handle { font-size: .9125rem; color: #516370; line-height: 1.3; }
+@media (hover: hover) {
+  .contact:hover { background: #eef5fa; border-color: #a2bfce; transform: translateY(-1px); }
+  .vk:hover { background: #f0f4fd; border-color: #acbdde; }
+}
+.contact:active { transform: translateY(1px); }
+.contact:focus-visible { outline: 3px solid #27698d; outline-offset: 2px; }
+@media (max-width: 22rem) {
+  .contact { gap: .58rem; padding-inline: .6rem; }
+  .handle { font-size: .875rem; }
+}
+@media (max-width: 18.5rem) {
+  .contact { grid-template-columns: auto minmax(0,1fr); gap: .03rem .65rem; }
+  .icon { grid-row: span 2; }
+  .handle { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact, .contact:hover, .contact:active { transition: none; transform: none; }
+}
